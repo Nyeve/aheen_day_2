@@ -53,6 +53,27 @@ Accept: application/json
 The authenticated user must have permission to create tasks in the
 target project.
 
+## Troubleshooting
+
+### `401 Unauthorized` or authentication failure
+
+If the API returns `401 Unauthorized`, verify that the request includes
+a valid, unexpired bearer access token:
+
+1. Confirm that the `Authorization` header uses the exact format
+   `Bearer <access_token>`, with no missing or extra characters.
+2. Check that the access token has not expired and request or refresh a
+   token according to the authentication provider's instructions.
+3. If the token was accepted previously, ensure that it was not revoked
+   or replaced.
+4. Retry the request only after updating the `Authorization` header.
+
+Do not include the access token in the URL or the request body.
+
+If the request is authenticated but returns `403 Forbidden`, the token
+is valid but the user does not have permission to create tasks in the
+target project.
+
 ## Request parameters
 
 ### Path parameters
@@ -146,6 +167,10 @@ Accept: application/json
 
 ## Responses
 
+The endpoint may return the following HTTP response codes:
+`201`, `400`, `401`, `403`, `404`, `405`, `409`, `415`, `422`, `429`,
+`500`, and `503`.
+
 ### `201 Created` --- Task created
 
 The task was successfully created. The response body contains the newly
@@ -194,6 +219,10 @@ created task.
   `404 Not Found`                Resource not found      The project or
                                                          referenced assignee
                                                          cannot be found.
+
+  `405 Method Not Allowed`       Wrong HTTP method       A method other than
+                                                         `POST` is used for
+                                                         this endpoint.
 
   `409 Conflict`                 Resource state conflict The project exists but
                                                          cannot accept new
