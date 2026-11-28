@@ -167,10 +167,6 @@ Accept: application/json
 
 ## Responses
 
-The endpoint may return the following HTTP response codes:
-`201`, `400`, `401`, `403`, `404`, `405`, `409`, `415`, `422`, `429`,
-`500`, and `503`.
-
 ### `201 Created` --- Task created
 
 The task was successfully created. The response body contains the newly
@@ -195,11 +191,14 @@ created task.
 }
 ```
 
-### Error responses
+### HTTP response codes
 
   ------------------------------------------------------------------------------
   Status code                    Meaning                 When it occurs
   ------------------------------ ----------------------- -----------------------
+  `201 Created`                  Task created            The task was created
+                                                         successfully.
+
   `400 Bad Request`              Invalid request         The request is
                                                          malformed or a required
                                                          field is missing, has
